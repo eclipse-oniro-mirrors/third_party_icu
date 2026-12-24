@@ -88,7 +88,9 @@
             "icu_74::DateTimeRule::getTimeRuleType() const";
             "icu_74::DecimalFormat::getStaticClassID()";
             "icu_74::DecimalFormat::setMinimumGroupingDigits(int)";
+            "icu_74::DecimalFormatSymbols::DecimalFormatSymbols(icu_74::DecimalFormatSymbols const&)";
             "icu_74::DecimalFormatSymbols::DecimalFormatSymbols(icu_74::Locale const&, UErrorCode&)";
+            "icu_74::DecimalFormatSymbols::~DecimalFormatSymbols()";
             "icu_74::EthiopicCalendar::EthiopicCalendar(icu_74::Locale const&, UErrorCode&)";
             "icu_74::FieldPosition::~FieldPosition()";
             "icu_74::FieldPositionIterator::FieldPositionIterator()";
@@ -243,6 +245,7 @@
             "icu_74::number::LocalizedNumberFormatter::formatInt(long, UErrorCode&) const";
             "icu_74::number::LocalizedNumberFormatter::formatInt(long long, UErrorCode&) const";
             "icu_74::number::LocalizedNumberFormatter::operator=(icu_74::number::LocalizedNumberFormatter&&)";
+            "icu_74::number::LocalizedNumberFormatter::toFormat(UErrorCode&) const";
             "icu_74::number::LocalizedNumberFormatter::~LocalizedNumberFormatter()";
             "icu_74::number::LocalizedNumberRangeFormatter::LocalizedNumberRangeFormatter(icu_74::number::LocalizedNumberRangeFormatter const&)";
             "icu_74::number::LocalizedNumberRangeFormatter::formatFormattableRange(icu_74::Formattable const&, icu_74::Formattable const&, UErrorCode&) const";
@@ -305,6 +308,8 @@
             "typeinfo for icu_74::AnnualTimeZoneRule";
             "typeinfo for icu_74::BasicTimeZone";
             "typeinfo for icu_74::DateFormat";
+            "typeinfo for icu_74::DecimalFormat";
+            "typeinfo for icu_74::Format";
             "typeinfo for icu_74::NumberFormat";
             "typeinfo for icu_74::SimpleDateFormat";
             "typeinfo for icu_74::TimeArrayTimeZoneRule";
