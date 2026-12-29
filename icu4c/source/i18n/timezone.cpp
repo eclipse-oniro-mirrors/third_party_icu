@@ -76,7 +76,7 @@ static char gStrBuf[256];
 #include "unicode/gregocal.h"
 #endif
 #include "unicode/ures.h"
-##ifndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
 #include "unicode/tzfmt.h"
 #include "unicode/numfmt.h"
 #endif
@@ -444,7 +444,7 @@ TimeZone::createTimeZone(const UnicodeString& ID)
 
     if (result == nullptr) {
         U_DEBUG_TZ_MSG(("failed to load system time zone with id - falling to custom"));
-##ifndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
         result = createCustomTimeZone(ID);
 #else
         result = nullptr;
@@ -741,7 +741,7 @@ void TimeZone::getOffset(UDate date, UBool local, int32_t& rawOffset,
         double day = ClockMath::floorDivide(date, U_MILLIS_PER_DAY, &millis);
 
         Grego::dayToFields(day, year, month, dom, dow);
-##ifndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
         dstOffset = getOffset(GregorianCalendar::AD, year, month, dom,
                               (uint8_t) dow, millis,
                               Grego::monthLength(year, month),
@@ -752,7 +752,6 @@ void TimeZone::getOffset(UDate date, UBool local, int32_t& rawOffset,
                               Grego::monthLength(year, month),
                               ec) - rawOffset;
 #endif
-
         // Recompute if local==true, dstOffset!=0.
         if (pass!=0 || !local || dstOffset == 0) {
             break;
@@ -1223,7 +1222,7 @@ TimeZone::getRegion(const UnicodeString& id, char *region, int32_t capacity, UEr
 
 // ---------------------------------------
 
-##ifndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
 UnicodeString&
 TimeZone::getDisplayName(UnicodeString& result) const
 {
@@ -1251,7 +1250,7 @@ TimeZone::getDSTSavings()const {
     return 0;
 }
 //---------------------------------------
-##ifndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
 UnicodeString&
 TimeZone::getDisplayName(UBool inDaylight, EDisplayType style, const Locale& locale, UnicodeString& result) const
 {
@@ -1347,7 +1346,7 @@ TimeZone::getDisplayName(UBool inDaylight, EDisplayType style, const Locale& loc
     return  result;
 }
 #endif
-##ifndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
 /**
  * Parse a custom time zone identifier and return a corresponding zone.
  * @param id a string of the form GMT[+-]hh:mm, GMT[+-]hhmm, or
@@ -1602,7 +1601,7 @@ TimeZone::getCanonicalID(const UnicodeString& id, UnicodeString& canonicalID, UB
         } else {
             // Not a system ID
             status = U_ZERO_ERROR;
-##ifndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
             getCustomID(id, canonicalID, status);
 #endif
         }
