@@ -1346,6 +1346,7 @@ TimeZone::getDisplayName(UBool inDaylight, EDisplayType style, const Locale& loc
     return  result;
 }
 #endif
+
 #ifndef U_I18N_LITE_MIN
 /**
  * Parse a custom time zone identifier and return a corresponding zone.
