@@ -1782,7 +1782,7 @@ AliasReplacer::replace(const Locale& locale, CharString& out, UErrorCode& status
 bool
 canonicalizeLocale(const Locale& locale, CharString& out, UErrorCode& status)
 {
-#idndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
     AliasReplacer replacer(status);
     return replacer.replace(locale, out, status);
 #else
@@ -2074,7 +2074,7 @@ Locale::setDefault( const   Locale&     newLocale,
 
 void
 Locale::addLikelySubtags(UErrorCode& status) {
-#idndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
     if (U_FAILURE(status)) {
         return;
     }

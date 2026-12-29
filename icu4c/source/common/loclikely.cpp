@@ -476,7 +476,7 @@ _uloc_addLikelySubtags(const char* localeID,
     }
     trailing = &localeID[trailingIndex];
     trailingLength = (int32_t)uprv_strlen(trailing);
-#idndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
     CHECK_TRAILING_VARIANT_SIZE(trailing, trailingLength);
     {
         const icu::XLikelySubtags* likelySubtags = icu::XLikelySubtags::getSingleton(*err);

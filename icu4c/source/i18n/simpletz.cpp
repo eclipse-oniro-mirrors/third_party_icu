@@ -31,7 +31,7 @@
 
 #include "unicode/simpletz.h"
 #include "unicode/gregocal.h"
-#idndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
 #include "unicode/smpdtfmt.h"
 #endif
 
@@ -722,7 +722,7 @@ SimpleTimeZone::useDaylightTime() const
  */
 UBool SimpleTimeZone::inDaylightTime(UDate date, UErrorCode& status) const
 {
-#idndef U_I18N_LITE_MIN
+#ifndef U_I18N_LITE_MIN
     // This method is wasteful since it creates a new GregorianCalendar and
     // deletes it each time it is called.  However, this is a deprecated method
     // and provided only for Java compatibility as of 8/6/97 [LIU].
