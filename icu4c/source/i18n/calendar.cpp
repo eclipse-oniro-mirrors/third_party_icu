@@ -727,7 +727,9 @@ fSkippedWallTime(UCAL_WALLTIME_LAST)
     if (fZone == nullptr) {
         success = U_MEMORY_ALLOCATION_ERROR;
     }
+#idndef U_I18N_LITE_MIN
     setWeekData(Locale::getDefault(), nullptr, success);
+#endif
 }
 
 // -------------------------------------
@@ -762,7 +764,9 @@ fSkippedWallTime(UCAL_WALLTIME_LAST)
 
     clear();
     fZone = zone;
+#idndef U_I18N_LITE_MIN
     setWeekData(aLocale, nullptr, success);
+#endif
 }
 
 // -------------------------------------
@@ -790,7 +794,9 @@ fSkippedWallTime(UCAL_WALLTIME_LAST)
     if (fZone == nullptr) {
         success = U_MEMORY_ALLOCATION_ERROR;
     }
+#idndef U_I18N_LITE_MIN
     setWeekData(aLocale, nullptr, success);
+#endif
 }
 
 // -------------------------------------
@@ -954,7 +960,9 @@ Calendar::makeInstance(const Locale& aLocale, UErrorCode& success) {
 #ifdef U_DEBUG_CALSVC
         fprintf(stderr, "%p: setting week count data to locale %s, actual locale %s\n", c, (const char*)aLocale.getName(), (const char *)actualLoc.getName());
 #endif
+#idndef U_I18N_LITE_MIN
         c->setWeekData(aLocale, c->getType(), success);  // set the correct locale (this was an indirect calendar)
+#endif
 
         char keyword[ULOC_FULLNAME_CAPACITY] = "";
         UErrorCode tmpStatus = U_ZERO_ERROR;
@@ -3918,7 +3926,7 @@ int32_t Calendar::getActualHelper(UCalendarDateFields field, int32_t startValue,
 
 
 // -------------------------------------
-
+#idndef U_I18N_LITE_MIN
 void
 Calendar::setWeekData(const Locale& desiredLocale, const char *type, UErrorCode& status)
 {
@@ -4050,7 +4058,7 @@ Calendar::setWeekData(const Locale& desiredLocale, const char *type, UErrorCode&
     ures_close(weekData);
     ures_close(rb);
 }
-
+#endif
 /**
 * Recompute the time and update the status fields isTimeSet
 * and areFieldsSet.  Callers should check isTimeSet and only
@@ -4137,8 +4145,11 @@ BasicTimeZone*
 Calendar::getBasicTimeZone() const {
     if (dynamic_cast<const OlsonTimeZone *>(fZone) != nullptr
         || dynamic_cast<const SimpleTimeZone *>(fZone) != nullptr
+#idndef U_I18N_LITE_MIN
         || dynamic_cast<const RuleBasedTimeZone *>(fZone) != nullptr
-        || dynamic_cast<const VTimeZone *>(fZone) != nullptr) {
+        || dynamic_cast<const VTimeZone *>(fZone) != nullptr
+#endif
+) {
         return (BasicTimeZone*)fZone;
     }
     return nullptr;

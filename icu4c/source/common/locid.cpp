@@ -1782,8 +1782,12 @@ AliasReplacer::replace(const Locale& locale, CharString& out, UErrorCode& status
 bool
 canonicalizeLocale(const Locale& locale, CharString& out, UErrorCode& status)
 {
+#idndef U_I18N_LITE_MIN
     AliasReplacer replacer(status);
     return replacer.replace(locale, out, status);
+#else
+    return false;
+#endif
 }
 
 // Function to optimize for known cases without so we can skip the loading
@@ -2070,6 +2074,7 @@ Locale::setDefault( const   Locale&     newLocale,
 
 void
 Locale::addLikelySubtags(UErrorCode& status) {
+#idndef U_I18N_LITE_MIN
     if (U_FAILURE(status)) {
         return;
     }
@@ -2088,6 +2093,7 @@ Locale::addLikelySubtags(UErrorCode& status) {
     if (isBogus()) {
         status = U_ILLEGAL_ARGUMENT_ERROR;
     }
+#endif
 }
 
 void
