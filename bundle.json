@@ -562,6 +562,13 @@
                         "header_files": [],
                         "header_base": "//third_party/icu/icu4c/source/common"
                     }
+                },
+                {
+                    "name": "//third_party/icu/icu4c:static_icu",
+                    "header": {
+                        "header_files": [],
+                        "header_base": "//third_party/icu/icu4c/source"
+                    }
                 }
             ],
             "test": []
