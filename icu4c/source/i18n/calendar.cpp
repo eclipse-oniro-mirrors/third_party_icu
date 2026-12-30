@@ -727,9 +727,13 @@ fSkippedWallTime(UCAL_WALLTIME_LAST)
     if (fZone == nullptr) {
         success = U_MEMORY_ALLOCATION_ERROR;
     }
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
     setWeekData(Locale::getDefault(), nullptr, success);
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 }
 
 // -------------------------------------
@@ -764,9 +768,13 @@ fSkippedWallTime(UCAL_WALLTIME_LAST)
 
     clear();
     fZone = zone;
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
     setWeekData(aLocale, nullptr, success);
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 }
 
 // -------------------------------------
@@ -794,9 +802,13 @@ fSkippedWallTime(UCAL_WALLTIME_LAST)
     if (fZone == nullptr) {
         success = U_MEMORY_ALLOCATION_ERROR;
     }
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
     setWeekData(aLocale, nullptr, success);
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 }
 
 // -------------------------------------
@@ -960,9 +972,13 @@ Calendar::makeInstance(const Locale& aLocale, UErrorCode& success) {
 #ifdef U_DEBUG_CALSVC
         fprintf(stderr, "%p: setting week count data to locale %s, actual locale %s\n", c, (const char*)aLocale.getName(), (const char *)actualLoc.getName());
 #endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
         c->setWeekData(aLocale, c->getType(), success);  // set the correct locale (this was an indirect calendar)
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 
         char keyword[ULOC_FULLNAME_CAPACITY] = "";
         UErrorCode tmpStatus = U_ZERO_ERROR;
@@ -3926,7 +3942,9 @@ int32_t Calendar::getActualHelper(UCalendarDateFields field, int32_t startValue,
 
 
 // -------------------------------------
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 void
 Calendar::setWeekData(const Locale& desiredLocale, const char *type, UErrorCode& status)
 {
@@ -4058,7 +4076,9 @@ Calendar::setWeekData(const Locale& desiredLocale, const char *type, UErrorCode&
     ures_close(weekData);
     ures_close(rb);
 }
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 /**
 * Recompute the time and update the status fields isTimeSet
 * and areFieldsSet.  Callers should check isTimeSet and only
@@ -4145,10 +4165,14 @@ BasicTimeZone*
 Calendar::getBasicTimeZone() const {
     if (dynamic_cast<const OlsonTimeZone *>(fZone) != nullptr
         || dynamic_cast<const SimpleTimeZone *>(fZone) != nullptr
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
         || dynamic_cast<const RuleBasedTimeZone *>(fZone) != nullptr
         || dynamic_cast<const VTimeZone *>(fZone) != nullptr
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
 #endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 ) {
         return (BasicTimeZone*)fZone;
     }

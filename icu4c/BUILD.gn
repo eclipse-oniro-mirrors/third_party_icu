@@ -60,7 +60,6 @@ ohos_static_library("static_icustubdata") {
   subsystem_name = "thirdparty"
 }
 
-
 icu_common_source = [
   "//third_party/icu/icu4c/source/common/ubiditransform.cpp",
   "//third_party/icu/icu4c/source/common/locutil.cpp",
