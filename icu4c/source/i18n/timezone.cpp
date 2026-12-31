@@ -71,11 +71,23 @@ static char gStrBuf[256];
 #if !UCONFIG_NO_FORMATTING
 
 #include "unicode/simpletz.h"
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 #include "unicode/calendar.h"
 #include "unicode/gregocal.h"
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 #include "unicode/ures.h"
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 #include "unicode/tzfmt.h"
 #include "unicode/numfmt.h"
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 #include "gregoimp.h"
 #include "uresimp.h" // struct UResourceBundle
 #include "olsontz.h"
@@ -440,7 +452,15 @@ TimeZone::createTimeZone(const UnicodeString& ID)
 
     if (result == nullptr) {
         U_DEBUG_TZ_MSG(("failed to load system time zone with id - falling to custom"));
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
         result = createCustomTimeZone(ID);
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#else
+        result = nullptr;
+#endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
     }
     if (result == nullptr) {
         U_DEBUG_TZ_MSG(("failed to load time zone with id - falling to Etc/Unknown(GMT)"));
@@ -733,12 +753,21 @@ void TimeZone::getOffset(UDate date, UBool local, int32_t& rawOffset,
         double day = ClockMath::floorDivide(date, U_MILLIS_PER_DAY, &millis);
 
         Grego::dayToFields(day, year, month, dom, dow);
-
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
         dstOffset = getOffset(GregorianCalendar::AD, year, month, dom,
                               (uint8_t) dow, millis,
                               Grego::monthLength(year, month),
                               ec) - rawOffset;
-
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#else
+        dstOffset = getOffset(1 /* AD */, year, month, dom,
+                              (uint8_t) dow, millis,
+                              Grego::monthLength(year, month),
+                              ec) - rawOffset;
+#endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
         // Recompute if local==true, dstOffset!=0.
         if (pass!=0 || !local || dstOffset == 0) {
             break;
@@ -1208,8 +1237,9 @@ TimeZone::getRegion(const UnicodeString& id, char *region, int32_t capacity, UEr
 }
 
 // ---------------------------------------
-
-
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 UnicodeString&
 TimeZone::getDisplayName(UnicodeString& result) const
 {
@@ -1227,6 +1257,9 @@ TimeZone::getDisplayName(UBool inDaylight, EDisplayType style, UnicodeString& re
 {
     return getDisplayName(inDaylight,style, Locale::getDefault(), result);
 }
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 //--------------------------------------
 int32_t
 TimeZone::getDSTSavings()const {
@@ -1236,6 +1269,9 @@ TimeZone::getDSTSavings()const {
     return 0;
 }
 //---------------------------------------
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 UnicodeString&
 TimeZone::getDisplayName(UBool inDaylight, EDisplayType style, const Locale& locale, UnicodeString& result) const
 {
@@ -1330,7 +1366,12 @@ TimeZone::getDisplayName(UBool inDaylight, EDisplayType style, const Locale& loc
     }
     return  result;
 }
-
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 /**
  * Parse a custom time zone identifier and return a corresponding zone.
  * @param id a string of the form GMT[+-]hh:mm, GMT[+-]hhmm, or
@@ -1526,7 +1567,9 @@ TimeZone::formatCustomID(int32_t hour, int32_t min, int32_t sec,
     }
     return id;
 }
-
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 
 UBool
 TimeZone::hasSameRules(const TimeZone& other) const
@@ -1585,7 +1628,13 @@ TimeZone::getCanonicalID(const UnicodeString& id, UnicodeString& canonicalID, UB
         } else {
             // Not a system ID
             status = U_ZERO_ERROR;
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
             getCustomID(id, canonicalID, status);
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
         }
     }
     return canonicalID;

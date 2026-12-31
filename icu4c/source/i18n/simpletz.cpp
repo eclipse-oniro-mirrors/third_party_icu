@@ -31,7 +31,13 @@
 
 #include "unicode/simpletz.h"
 #include "unicode/gregocal.h"
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 #include "unicode/smpdtfmt.h"
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 
 #include "cmemory.h"
 #include "gregoimp.h"
@@ -720,6 +726,9 @@ SimpleTimeZone::useDaylightTime() const
  */
 UBool SimpleTimeZone::inDaylightTime(UDate date, UErrorCode& status) const
 {
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#ifndef U_I18N_LITE_MIN
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
     // This method is wasteful since it creates a new GregorianCalendar and
     // deletes it each time it is called.  However, this is a deprecated method
     // and provided only for Java compatibility as of 8/6/97 [LIU].
@@ -734,6 +743,11 @@ UBool SimpleTimeZone::inDaylightTime(UDate date, UErrorCode& status) const
     UBool result = gc->inDaylightTime(status);
     delete gc;
     return result;
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 begin */
+#else
+    return false;
+#endif
+/* <issue: https://gitcode.com/openharmony/global_i18n_lite/issues/100> 20261230 end */
 }
 
 // -------------------------------------

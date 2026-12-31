@@ -11,10 +11,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//build/ohos.gni")
+if (defined(ohos_lite)) {
+  import("//build/lite/config/component/lite_component.gni")
+} else {
+  import("//build/ohos.gni")
+}
 import("//third_party/icu/icu.gni")
 import("//third_party/icu/icu4c/icu4c_config.gni")
 
+# Standard-system ICU targets. Lite uses the targets at the end of this file.
+if (!defined(ohos_lite)) {
 config("icu_config") {
   include_dirs = [
     "//third_party/icu/icu4c/source/common",
@@ -505,7 +511,9 @@ icu_i18n_source = [
   "//third_party/icu/icu4c/source/i18n/number_simple.cpp",
   "//third_party/icu/icu4c/source/ohos/lunar_calendar.cpp",
 ]
+}  # if (!defined(ohos_lite))
 
+if (!defined(ohos_lite)) {
 ohos_shared_library("shared_icuuc") {
   branch_protector_ret = "pac_ret"
   ldflags = [
@@ -899,4 +907,110 @@ ohos_static_library("static_icu") {
   output_name = "hmicu"
   part_name = "$icu_part_name"
   subsystem_name = "$icu_subsystem_name"
+}
+}  # if (!defined(ohos_lite))
+
+if (defined(ohos_lite) && !(defined(board_toolchain_type) && board_toolchain_type == "iccarm")) {
+  config("icu_timezone_config") {
+    include_dirs = [
+      "//third_party/icu/icu4c/source/common",
+      "//third_party/icu/icu4c/source/i18n",
+      "//third_party/icu/icu4c/source",
+      "//third_party/icu/icu4c/source/stubdata",
+    ]
+  }
+
+  # The product default configs add -fno-rtti; ICU uses typeid/dynamic_cast,
+  # so re-enable RTTI after the default configs for this target only.
+  config("icu_timezone_rtti_config") {
+    cflags_cc = [ "-frtti" ]
+  }
+  icu_lite_source = [
+      "//third_party/icu/icu4c/source/i18n/timezone.cpp",
+      "//third_party/icu/icu4c/source/i18n/basictz.cpp",
+      "//third_party/icu/icu4c/source/i18n/simpletz.cpp",
+      "//third_party/icu/icu4c/source/i18n/olsontz.cpp",
+      "//third_party/icu/icu4c/source/i18n/zonemeta.cpp",
+      "//third_party/icu/icu4c/source/i18n/gregoimp.cpp",
+      "//third_party/icu/icu4c/source/i18n/tzrule.cpp",
+      "//third_party/icu/icu4c/source/i18n/tztrans.cpp",
+      "//third_party/icu/icu4c/source/i18n/ucln_in.cpp",
+      "//third_party/icu/icu4c/source/common/locid.cpp",
+      "//third_party/icu/icu4c/source/common/uloc.cpp",
+      "//third_party/icu/icu4c/source/common/uloc_tag.cpp",
+      "//third_party/icu/icu4c/source/common/locutil.cpp",
+      "//third_party/icu/icu4c/source/common/unistr.cpp",
+      "//third_party/icu/icu4c/source/common/charstr.cpp",
+      "//third_party/icu/icu4c/source/common/ustrenum.cpp",
+      "//third_party/icu/icu4c/source/common/uenum.cpp",
+      "//third_party/icu/icu4c/source/common/uhash.cpp",
+      "//third_party/icu/icu4c/source/common/uhash_us.cpp",
+      "//third_party/icu/icu4c/source/common/uvector.cpp",
+      "//third_party/icu/icu4c/source/common/uobject.cpp",
+      "//third_party/icu/icu4c/source/common/utypes.cpp",
+      "//third_party/icu/icu4c/source/common/errorcode.cpp",
+      "//third_party/icu/icu4c/source/common/putil.cpp",
+      "//third_party/icu/icu4c/source/common/umutex.cpp",
+      "//third_party/icu/icu4c/source/common/udata.cpp",
+      "//third_party/icu/icu4c/source/common/udatamem.cpp",
+      "//third_party/icu/icu4c/source/common/ucmndata.cpp",
+      "//third_party/icu/icu4c/source/common/uresbund.cpp",
+      "//third_party/icu/icu4c/source/common/uresdata.cpp",
+      "//third_party/icu/icu4c/source/common/ucln_cmn.cpp",
+      "//third_party/icu/icu4c/source/common/uinit.cpp",
+      "//third_party/icu/icu4c/source/common/bytesinkutil.cpp",
+      "//third_party/icu/icu4c/source/common/bytestream.cpp",
+      "//third_party/icu/icu4c/source/common/stringpiece.cpp",
+      "//third_party/icu/icu4c/source/common/uloc_keytype.cpp",
+      "//third_party/icu/icu4c/source/common/umath.cpp",
+      "//third_party/icu/icu4c/source/common/uarrsort.cpp",
+      "//third_party/icu/icu4c/source/common/ustrtrns.cpp",
+      "//third_party/icu/icu4c/source/i18n/dtrule.cpp",
+      "//third_party/icu/icu4c/source/common/lsr.cpp",
+      "//third_party/icu/icu4c/source/common/umapfile.cpp",
+      "//third_party/icu/icu4c/source/stubdata/stubdata.cpp",
+  ]
+
+  lite_library("icu_timezone") {
+    sources = icu_lite_source
+    public_configs = [ ":icu_timezone_config" ]
+    deps = [ "//third_party/icu/icu4c/source/common:icu_font" ]
+    configs = default_static_library_configs + [ ":icu_timezone_rtti_config" ]
+    defines = [
+      "U_ATTRIBUTE_DEPRECATED=",
+      "U_COMMON_IMPLEMENTATION",
+      "U_I18N_IMPLEMENTATION",
+      "U_STATIC_IMPLEMENTATION",
+      "UPRV_BLOCK_MACRO_BEGIN=",
+      "UPRV_BLOCK_MACRO_END=",
+      "UCONFIG_USE_WINDOWS_LCID_MAPPING_API=0",
+      "_REENTRANT",
+      "DISTRO_TZDATA_DIR=${distro_tzdata_dir}",
+      "SYSTEM_TZDATA_DIR=${system_tzdata_dir}",
+      "U_HAVE_MMAP=0",
+      "U_I18N_LITE_MIN=1",
+      "U_HAVE_TZNAME=0"
+    ]
+    cflags = [
+      "-fdata-sections",
+      "-ffunction-sections",
+      "-Wno-unused-function",
+      # los_toolchain.h (pulled in through the LiteOS headers) defines
+      # ASM as __asm, which collides with the ASM enum constant used by
+      # ucnvisci.cpp. Defining it to itself keeps ASM a plain identifier.
+      "-DASM=ASM",
+    ]
+    cflags_cc = [
+      "-std=c++11",
+      "-fno-exceptions",
+      "-fdata-sections",
+      "-ffunction-sections",
+      "-fvisibility-inlines-hidden",
+      "-Wno-ignored-attributes",
+      "-Wno-unused-but-set-variable",
+      "-Wno-deprecated-declarations",
+      "-DASM=ASM",
+    ]
+    target_type = "static_library"
+  }
 }
